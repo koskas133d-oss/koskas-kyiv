@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101419">
+<title>KOSKAS KYIV</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#101419;--panel:#202832;--panel2:#26313c;--red:#ef454d;--muted:#a8b2bd;--white:#f6f7f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 15px calc(84px + env(safe-area-inset-bottom));}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 20px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:var(--red);display:grid;place-items:center;font-size:21px;font-weight:900}.brand strong{display:block;letter-spacing:.7px;font-size:17px}.sub{color:var(--muted);font-size:10px;letter-spacing:1px}.iconbtn{border:0;background:var(--panel);color:white;border-radius:12px;padding:11px;font-size:18px}
+h2{font-size:14px;letter-spacing:.5px;margin:20px 2px 10px}.card{background:var(--panel);border:1px solid #303b47;border-radius:17px;padding:15px;margin-bottom:12px}.statushead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.8px}.pill{font-size:10px;color:#ffd77b;background:#59451d;padding:5px 8px;border-radius:20px}.status{font-size:22px;font-weight:800;margin:12px 0 5px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.mapbox{height:180px;border-radius:13px;background:linear-gradient(135deg,#1b2930,#26333c);position:relative;overflow:hidden;display:grid;place-items:center;margin-top:12px}.mapbox:before,.mapbox:after{content:"";position:absolute;width:140%;height:1px;background:#52616b;transform:rotate(-24deg)}.mapbox:after{transform:rotate(31deg)}.maplabel{z-index:1;background:#172129dd;border:1px solid #59636d;padding:9px 12px;border-radius:10px;font-size:12px;color:#dce3e8}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.newsitem{padding:12px 0;border-top:1px solid #35404b}.newsitem:first-of-type{border-top:0}.newsitem b{font-size:14px}.newsitem p{margin:5px 0;color:var(--muted);font-size:12px;line-height:1.5}.tag{font-size:10px;color:#ff858a}.nav{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#151b21f2;border-top:1px solid #303943;display:flex;justify-content:space-around;backdrop-filter:blur(12px)}.nav button{background:none;border:0;color:var(--muted);font:12px system-ui;display:grid;gap:4px;justify-items:center;padding:5px}.nav button.active{color:#ff6269}.nav .ico{font-size:19px}.page{display:none}.page.active{display:block}.notice{font-size:11px;color:#f4cf84;background:#44371f;border-radius:10px;padding:10px 12px;line-height:1.45;margin-top:10px}a{color:#ff747a;text-decoration:none}.empty{padding:18px 0;text-align:center;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">K</div><div><strong>KOSKAS KYIV</strong><div class="sub">НОВИНИ ТА БЕЗПЕКА КИЄВА</div></div></div>
+ <button class="iconbtn" aria-label="Сповіщення" onclick="showInfo()">♧</button>
+</header>
+
+<main>
+<section id="home" class="page active">
+ <div class="card">
+  <div class="statushead"><span>ПОВІТРЯНА ОБСТАНОВКА</span><span class="pill">ДЕМО</span></div>
+  <div class="status">Немає підключення до джерела</div>
+  <div class="hint">Цей екран поки не показує реальний статус. Для перевірки небезпеки користуйся офіційними сповіщеннями та негайно реагуй на сигнал тривоги.</div>
+ </div>
+ <h2>КАРТА ТРИВОГ</h2>
+ <div class="card">
+  <div class="row"><b>Київ та область</b><span class="tag">ДАНІ НЕ ПІДКЛЮЧЕНІ</span></div>
+  <div class="mapbox"><div class="maplabel">Місце для карти офіційних статусів</div></div>
+  <div class="hint" style="margin-top:10px">На карті відображатимуться лише офіційні статуси тривог, без координат або маршрутів повітряних цілей.</div>
+ </div>
+ <h2>ОСТАННІ НОВИНИ</h2>
+ <div class="card">
+  <div class="row"><b>Стрічка новин</b><span class="tag">@kyiv_airdef</span></div>
+  <div class="empty">Автоматичне отримання публікацій ще не підключене.</div>
+  <div class="hint">Коли інтеграцію буде налаштовано, тут з'являтимуться доступні публікації з посиланнями на оригінал.</div>
+ </div>
+ <div class="notice">Демо-версія. Не використовуй цей застосунок як джерело оперативної інформації про небезпеку.</div>
+</section>
+
+<section id="map" class="page">
+ <h2>КАРТА СТАТУСІВ</h2>
+ <div class="card"><div class="statushead"><span>КИЇВ ТА ОБЛАСТЬ</span><span class="pill">ДЕМО</span></div><div class="mapbox" style="height:300px"><div class="maplabel">Карту буде підключено окремо</div></div><p class="hint">Показуватимемо офіційні статуси повітряних тривог по районах та областях. Без оперативних координат цілей.</p></div>
+</section>
+
+<section id="news" class="page">
+ <h2>НОВИНИ КИЄВА</h2>
+ <div class="card">
+  <div class="row"><b>Джерело: @kyiv_airdef</b><span class="tag">ПУБЛІЧНИЙ КАНАЛ</span></div>
+  <div class="empty">Публікацій поки немає — джерело ще не підключене.</div>
+  <p class="hint">Повідомлення будуть супроводжуватися часом отримання та посиланням на оригінал.</p>
+  <a href="https://t.me/kyiv_airdef" target="_blank" rel="noopener">Відкрити канал у Telegram ↗</a>
+ </div>
+</section>
+
+<section id="more" class="page">
+ <h2>ІНФОРМАЦІЯ</h2>
+ <div class="card"><b>Про KOSKAS KYIV</b><p class="hint">Міський інформаційний Mini App для новин Києва та офіційних повідомлень про безпеку.</p></div>
+ <div class="card"><b>Корисні джерела</b><p><a href="https://t.me/kyiv_airdef" target="_blank" rel="noopener">Канал @kyiv_airdef ↗</a></p><p><a href="https://www.telegram.org/" target="_blank" rel="noopener">Telegram ↗</a></p></div>
+ <div class="notice">Застосунок не замінює офіційні сповіщення, ДСНС та вказівки місцевої влади.</div>
+</section>
+</main>
+
+<nav class="nav">
+ <button class="active" data-page="home"><span class="ico">⌂</span>Головна</button>
+ <button data-page="map"><span class="ico">▦</span>Карта</button>
+ <button data-page="news"><span class="ico">▤</span>Новини</button>
+ <button data-page="more"><span class="ico">☰</span>Інше</button>
+</nav>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#101419');tg.setBackgroundColor('#101419')}catch(e){}}
+document.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===btn));
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===btn.dataset.page));
+ window.scrollTo({top:0,behavior:'smooth'});
+}));
+function showInfo(){alert('Сповіщення з’являться після підключення перевіреного джерела даних.');}
+</script>
+</body>
+</html>
