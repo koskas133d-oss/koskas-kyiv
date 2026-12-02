@@ -68,18 +68,4 @@ h2{font-size:14px;letter-spacing:.5px;margin:20px 2px 10px}.card{background:var(
 <nav class="nav">
  <button class="active" data-page="home"><span class="ico">⌂</span>Головна</button>
  <button data-page="map"><span class="ico">▦</span>Карта</button>
- <button data-page="news"><span class="ico">▤</span>Новини</button>
- <button data-page="more"><span class="ico">☰</span>Інше</button>
-</nav>
-<script>
-const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#101419');tg.setBackgroundColor('#101419')}catch(e){}}
-document.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>{
- document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===btn));
- document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===btn.dataset.page));
- window.scrollTo({top:0,behavior:'smooth'});
-}));
-function showInfo(){alert('Сповіщення з’являться після підключення перевіреного джерела даних.');}
-</script>
-</body>
-</html>
+ <button data-page="news"><span class="ico">▤</span
